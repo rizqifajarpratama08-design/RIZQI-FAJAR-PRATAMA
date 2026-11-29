@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Belanja Online - Temukan Marketplace Favorit Anda</title>
+    <style>
+        /* RESET & PALET WARNA ELEGAN */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, sans-serif;
+        }
+
+        :root {
+            --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            --card-bg: #ffffff;
+            --primary-accent: #ff4757; /* Electric Coral untuk CTA Utama */
+            --primary-hover: #ff6b81;
+            --secondary-accent: #05c46b; /* Emerald Green untuk CTA Penutup */
+            --secondary-hover: #0be881;
+            --text-heading: #1e272e;
+            --text-body: #485460;
+            --hero-gradient: linear-gradient(135deg, #4834d4 0%, #686de0 100%);
+            --closing-gradient: linear-gradient(135deg, #0984e3 0%, #6c5ce7 100%);
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-body);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 1. HERO SECTION (ATTENTION) */
+        .hero {
+            background: var(--hero-gradient);
+            color: #ffffff;
+            padding: 90px 20px;
+            text-align: center;
+            border-radius: 0 0 35px 35px;
+            box-shadow: 0 10px 30px rgba(72, 52, 212, 0.25);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: #ffffff;
+            margin-bottom: 18px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #dff9fb;
+            max-width: 680px;
+            margin: 0 auto 35px auto;
+        }
+
+        .btn-cta {
+            display: inline-block;
+            background: var(--primary-accent);
+            color: #ffffff;
+            padding: 16px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(255, 71, 87, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(255, 71, 87, 0.6);
+            background: var(--primary-hover);
+        }
+
+        /* 2. MARKETPLACE GRID SECTION (INTEREST) */
+        .marketplace-section {
+            padding: 75px 0 40px 0;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--text-heading);
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .section-subtitle {
+            color: #808e9b;
+            margin-bottom: 45px;
+            font-size: 1.05rem;
+        }
+
+        .store-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            justify-content: center;
+        }
+
+        .store-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-decoration: none;
+            color: var(--text-heading);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.04);
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 2px solid transparent;
+        }
+
+        .store-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(104, 109, 224, 0.18);
+            border-color: #686de0;
+            background: #ffffff;
+        }
+
+        .store-card img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-bottom: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        .store-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .store-card span {
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+
+        /* 3. VALUE PROPOSITION SECTION (DESIRE) */
+        .value-prop {
+            background: #ffffff;
+            padding: 60px 30px;
+            border-radius: 24px;
+            margin: 50px auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .feature-box {
+            text-align: center;
+            padding: 25px 20px;
+            background: rgba(104, 109, 224, 0.05);
+            border-radius: 16px;
+            border: 1px solid rgba(104, 109, 224, 0.1);
+        }
+
+        .feature-box h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: #4834d4;
+            font-weight: 700;
+        }
+
+        .feature-box p {
+            color: var(--text-body);
+            font-size: 0.95rem;
+        }
+
+        /* 4. SOCIAL PROOF SECTION (TRUST) */
+        .social-proof {
+            padding: 40px 0 70px 0;
+            text-align: center;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .testimonial-card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            text-align: left;
+            border-top: 4px solid #0984e3;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            color: var(--text-body);
+            margin-bottom: 15px;
+        }
+
+        .testimonial-card .author {
+            font-weight: 700;
+            color: #4834d4;
+            font-size: 0.9rem;
+        }
+
+        /* 5. CLOSING CTA SECTION (ACTION) */
+        .closing-cta {
+            background: var(--closing-gradient);
+            color: #ffffff;
+            padding: 75px 20px;
+            text-align: center;
+            border-radius: 28px;
+            margin-bottom: 60px;
+            box-shadow: 0 12px 35px rgba(9, 132, 227, 0.3);
+        }
+
+        .closing-cta h2 {
+            font-size: 2.4rem;
+            margin-bottom: 15px;
+            color: #ffffff;
+            font-weight: 800;
+        }
+
+        .closing-cta p {
+            font-size: 1.15rem;
+            margin-bottom: 35px;
+            color: #dff9fb;
+        }
+
+        .btn-cta-alt {
+            background: var(--secondary-accent);
+            color: #ffffff;
+            padding: 16px 45px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(5, 196, 107, 0.4);
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-cta-alt:hover {
+            background: var(--secondary-hover);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(5, 196, 107, 0.6);
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #808e9b;
+            font-size: 0.95rem;
+            background: #ffffff;
+            border-top: 1px solid #dcdde1;
+        }
+
+        footer span.creator {
+            display: block;
+            margin-top: 8px;
+            font-weight: 700;
+            color: #4834d4;
+        }
+
+        /* RESPONSIVE DESIGN UNTUK MOBILE */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 15px;
+            }
+            .hero h1 {
+                font-size: 2.1rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .section-title {
+                font-size: 1.7rem;
+            }
+            .closing-cta h2 {
+                font-size: 1.7rem;
+            }
+            .store-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            .store-card {
+                padding: 22px 12px;
+            }
+            .store-card img {
+                width: 75px;
+                height: 75px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. HERO SECTION (ATTENTION) -->
+    <header class="hero">
+        <div class="container">
+            <h1>Toko Belanja Online Terbaik & Terpercaya</h1>
+            <p>Akses semua platform marketplace favorit Anda dalam satu tempat. Nikmati belanja hemat, cepat, dan praktis tanpa repot berpindah aplikasi.</p>
+            <a href="#marketplace" class="btn-cta">Mulai Belanja Sekarang</a>
+        </div>
+    </header>
+
+    <!-- 2. MARKETPLACE GRID SECTION (INTEREST - MENGGUNAKAN SELURUH 9 LOGO) -->
+    <section class="marketplace-section container" id="marketplace">
+        <h2 class="section-title">Pilih Platform Belanja Favorit Anda</h2>
+        <p class="section-subtitle">Klik logo untuk langsung menuju toko resmi marketplace pilihan Anda</p>
+        
+        <div class="store-grid">
+            <!-- Shopee -->
+            <a href="https://shopee.co.id" target="_blank" rel="noopener noreferrer" class="store-card">
+                <img src="images (1).png" alt="Shopee Logo">
+                <span>Shopee</span>
+            </a>
+
+            <!-- Tokopedia -->
+            <a href="https://www.tokopedia.com" target="_blank" rel="noopener noreferrer" class="store-card">
+                <img src="tokopedia-1024x1024.png" alt="Tokopedia Logo">
+                <span>Tokopedia</span>
+            </a>
+
+            <!-- Lazada -->
+            <a href="https://www.lazada.co.id" target="_blank" rel="noopener noreferrer" class="store-card">
+                <img src="lazada-logo-1.png" alt="Lazada Logo">
+                <span>Lazada</span>
+            </a>
+
+            <!-- TikTok Shop -->
+            <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="store-card">
+                <img src="1714299248tiktok-shop-logo-png-transparent.png" alt="TikTok Shop Logo">
+                <span>TikTok Shop</span>
+            </a>
+
+            <!-- OLX -->
+            <a href="https://www.olx.co.id" target="_blank" rel="noopener noreferrer" class="store-card">
+                <img src="olx-logo-rounded-olx-logo-free-png.webp" alt="OLX Logo">
+                <span>OLX Indonesia</span>
+            </a>
+
+            <!-- Zalora -->
+            <a href="https://www.zalora.co.id" target="_blank" rel="noopener noreferrer" class="store-card">
+                <img src="zalora-rounded-logo-design-free-png.webp" alt="Zalora Logo">
+                <span>Zalora</span>
+            </a>
+
+            <!-- Bukalapak -->
+            <a href="https://www.bukalapak.com" target="_blank" rel="noopener noreferrer" class="store-card">
+                <img src="new-bukalapak-logo-vector-01-1.png" alt="Bukalapak Logo">
+                <span>Bukalapak</span>
+            </a>
+
+            <!-- Bhinneka -->
+            <a href="https://www.bhinneka.com" target="_blank" rel="noopener noreferrer" class="store-card">
+                <img src="Fungsi-dan-manfaat-Logo-Perusahaan-dalam-Bisnis.webp" alt="Bhinneka Logo">
+                <span>Bhinneka</span>
+            </a>
+
+            <!-- Blibli -->
+            <a href="https://www.blibli.com" target="_blank" rel="noopener noreferrer" class="store-card">
+                <img src="images (2).png" alt="Blibli Logo">
+                <span>Blibli</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- 3. VALUE PROPOSITION SECTION (DESIRE) -->
+    <section class="container">
+        <div class="value-prop">
+            <h2 class="section-title" style="text-align: center; margin-bottom: 25px;">Mengapa Belanja Lewat Kami?</h2>
+            <div class="features-grid">
+                <div class="feature-box">
+                    <h3>Akses Cepat 1-Klik</h3>
+                    <p>Langsung terhubung ke platform resmi pilihan tanpa perlu menghafal URL atau repot berpindah aplikasi secara manual.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>Diskon & Promo Melimpah</h3>
+                    <p>Dapatkan pembaruan voucher gratis ongkir dan promo flash sale dari seluruh marketplace ternama setiap harinya.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>100% Aman & Terpercaya</h3>
+                    <p>Transaksi langsung diproses oleh sistem keamanan resmi masing-masing penyedia marketplace pilihan Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SOCIAL PROOF SECTION (TRUST) -->
+    <section class="social-proof container">
+        <h2 class="section-title">Apa Kata Pembeli Kami?</h2>
+        <p class="section-subtitle">Lebih dari 10.000+ pelanggan merasakan kemudahan belanja harian mereka</p>
+        
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <p>"Sangat praktis! Semua marketplace langganan saya kumpul di satu halaman. Tidak perlu bingung cari link promo lagi."</p>
+                <div class="author">- Rina S., Jakarta</div>
+            </div>
+            <div class="testimonial-card">
+                <p>"Tampilannya simpel dan cepat dibuka dari smartphone. Sangat membantu kalau mau bandingkan harga barang di toko online."</p>
+                <div class="author">- Budi Santoso, Surabaya</div>
+            </div>
+            <div class="testimonial-card">
+                <p>"Rekomendasi toko online-nya lengkap dan selalu aman. Sekali klik langsung masuk ke aplikasinya!"</p>
+                <div class="author">- Anita P., Bandung</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CLOSING CTA SECTION (ACTION) -->
+    <section class="container">
+        <div class="closing-cta">
+            <h2>Siap Menemukan Penawaran Terbaik?</h2>
+            <p>Jangan lewatkan promo terbatas dan potongan harga spesial hari ini dari toko online terfavorit Anda.</p>
+            <a href="#marketplace" class="btn-cta-alt">Belanja Sekarang</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Toko Belanja Online. Seluruh hak cipta dilindungi.</p>
+        <span class="creator">Landing Page by RIZQI FAJAR PRATAMA</span>
+    </footer>
+
+</body>
+</html>
